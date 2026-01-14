@@ -20,7 +20,7 @@ export default function HomePage() {
   async function getMeals() {
     const response = await homeMealsApi();
     setAllMeals(response.meals);
-    setFilteredMeals(response.meals); 
+    setFilteredMeals(response.meals);
   }
 
   // Filter meals by category
@@ -45,6 +45,24 @@ export default function HomePage() {
         <h1 className="text-4xl font-bold bg-amber-600 bg-clip-text text-transparent">
           Learn, Cook, Eat Your Food
         </h1>
+
+        <div className="sm:hidden mt-8">
+  <select
+    value={selectedCategory}
+    onChange={(e) => handleCategoryClick(e.target.value)}
+    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+  >
+    <option value="All">All</option>
+
+    {allCategories.map((meal) => (
+      <option key={meal.idCategory} value={meal.strCategory}>
+        {meal.strCategory}
+      </option>
+    ))}
+  </select>
+</div>
+
+
 
         {/* Navbar */}
         <ul className="sm:flex py-3 hidden mt-8 flex-wrap gap-4 font-medium text-center text-gray-500 border-b border-gray-200">
@@ -77,7 +95,6 @@ export default function HomePage() {
           ))}
         </ul>
 
-       
         <div className="meals mt-12 grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-20">
           {filteredMeals.map((meal) => (
             <div
