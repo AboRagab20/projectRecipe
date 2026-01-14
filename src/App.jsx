@@ -15,7 +15,7 @@ let routers= createBrowserRouter([
     {index:true,element:<HomePage/>},
     { path: "recipepage/:id", element: <RecipePage /> }
   ]}
-])
+],{basename: "/projectRecipe",})
 
 function App() {
   const [count, setCount] = useState(0)

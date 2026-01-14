@@ -42,7 +42,7 @@ export default function HomePage() {
   return (
     <div className="p-4 overflow-hidden sm:ml-64 min-h-screen">
       <div className="container py-8 px-4">
-        <h1 className="text-4xl font-bold bg-linear-to-r from-primary via-[#ca1023c4] to-[#c90519] bg-clip-text text-transparent">
+        <h1 className="text-4xl font-bold bg-amber-600 bg-clip-text text-transparent">
           Learn, Cook, Eat Your Food
         </h1>
 
